@@ -132,7 +132,7 @@ export function SelectedWork() {
                 <p className="selected-work-summary">{project.summary}</p>
                 <p className="selected-work-stack">My role: {project.role}</p>
                 <p className="selected-work-stack">{project.stack}</p>
-                <a href={project.site}>
+                <a href={project.site} target="_blank" rel="noopener noreferrer">
                   Visit site <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
               </div>
