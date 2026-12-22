@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About section preview</title>
+  <style>
+    @font-face { font-family: League; src: url('../League_Gothic/static/LeagueGothic-Regular.ttf'); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #eae5da; color: #f5f1e7; font-family: Arial, sans-serif; }
+    .preview-note { max-width: 1300px; margin: auto; padding: 24px 5vw; color: #24221e; font-size: 14px; }
+    .about { position: relative; isolation: isolate; min-height: 100svh; overflow: hidden; padding: clamp(48px, 7vw, 100px) 5vw 5vw; background: #181918; }
+    .mesh { position: absolute; inset: -25%; z-index: -2; background: radial-gradient(ellipse at 23% 19%, #44413a 0, transparent 40%), radial-gradient(ellipse at 78% 75%, #333a37 0, transparent 46%), linear-gradient(125deg, #171818 15%, #272724 51%, #161818 100%); animation: drift 17s ease-in-out infinite alternate; }
+    .grain { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .17; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='4' intercept='-1.5'/%3E%3CfeFuncG type='linear' slope='4' intercept='-1.5'/%3E%3CfeFuncB type='linear' slope='4' intercept='-1.5'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    @keyframes drift { from { transform: translate(-2%, -1%) rotate(-2deg) scale(1); } to { transform: translate(2%, 2%) rotate(2deg) scale(1.06); } }
+    .wrap { max-width: 1280px; margin: auto; }
+    .topline, .bottomline { display: flex; justify-content: space-between; align-items: center; gap: 20px; font: 11px/1.4 monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .topline { border-bottom: 1px solid #e8e4da50; padding-bottom: 18px; }
+    .topline .dot { display: inline-block; width: 6px; height: 6px; background: #e7aa38; border-radius: 50%; margin-right: 10px; vertical-align: middle; }
+    .intro-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(24px, 5vw, 90px); align-items: end; padding: clamp(75px, 11vw, 165px) 0 clamp(70px, 8vw, 120px); }
+    h1 { max-width: 850px; margin: 0; font: clamp(100px, 14.8vw, 230px)/.82 League, sans-serif; text-transform: uppercase; letter-spacing: -.018em; }
+    h1 span { display: block; }
+    h1 span:nth-child(2) { margin-left: 13%; color: #ffc545; }
+    .body { max-width: 380px; padding-bottom: 10px; }
+    .body .rule { width: 48px; height: 1px; background: #ffc545; margin-bottom: 24px; }
+    .body p { margin: 0; font-size: clamp(17px, 1.7vw, 23px); line-height: 1.45; letter-spacing: -.025em; }
+    .focus { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #e8e4da70; }
+    .item { padding: 22px clamp(12px, 2vw, 30px) 35px 0; min-height: 195px; }
+    .item + .item { border-left: 1px solid #e8e4da40; padding-left: clamp(16px, 2vw, 30px); }
+    .item small { display: block; margin-bottom: 28px; color: #ffc545; font: 11px monospace; }
+    .item h2 { margin: 0 0 12px; font: clamp(31px, 3.5vw, 54px)/.9 League, sans-serif; text-transform: uppercase; }
+    .item p { margin: 0; max-width: 300px; color: #cbc8bf; font-size: 14px; line-height: 1.5; }
+    .bottomline { border-top: 1px solid #e8e4da50; padding-top: 17px; color: #cbc8bf; }
+    @media (max-width: 760px) { .about { padding: 34px 5vw 28px; } .intro-grid { grid-template-columns: 1fr; align-items: start; gap: 34px; padding: 95px 0 65px; } h1 { font-size: clamp(85px, 22vw, 150px); } .body { margin-left: 12%; } .focus { grid-template-columns: 1fr; } .item, .item + .item { min-height: 0; padding: 20px 0 25px; border-left: 0; border-bottom: 1px solid #e8e4da40; } .item small { margin-bottom: 15px; } .item h2 { font-size: 40px; } .bottomline { margin-top: 34px; } }
+    @media (max-width: 390px) { h1 { font-size: 23vw; } .body { margin-left: 0; } .topline, .bottomline { font-size: 9px; } }
+    @media (prefers-reduced-motion: reduce) { .mesh { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="preview-note">About section concept · Resize the window to compare desktop and mobile.</div>
+  <section class="about" aria-labelledby="about-heading"><div class="mesh" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div class="wrap">
+    <div class="topline"><span><span class="dot"></span>About / 02</span><span>Shreyan Sarkar · Software Developer</span></div>
+    <div class="intro-grid"><h1 id="about-heading"><span>Built for</span><span>real</span><span>needs.</span></h1><div class="body"><div class="rule"></div><p>I build software around what people actually need. I enjoy turning complex requirements and repetitive work into clear, useful experiences—and working with others to make those ideas real.</p></div></div>
+    <div class="focus"><div class="item"><small>01 / PURPOSE</small><h2>Useful experiences</h2><p>Designing software that makes everyday work simpler and gives people more room to focus.</p></div><div class="item"><small>02 / PROCESS</small><h2>Collaboration</h2><p>Working closely with teams and clients to understand the problem before shaping the solution.</p></div><div class="item"><small>03 / PRACTICE</small><h2>AI, thoughtfully</h2><p>Using AI thoughtfully to improve how software is designed and built.</p></div></div>
+    <div class="bottomline"><span>Thoughtful software, practical impact.</span><span>Kolkata, West Bengal</span></div>
+  </div></section>
+</body>
+</html>

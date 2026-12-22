@@ -3,6 +3,7 @@ import { Globe2, ArrowUpRight } from "lucide-react";
 import { ThemePreview } from "./theme-preview";
 import { FloatingNav } from "./floating-nav";
 import { SelectedWork } from "./selected-work";
+import { About } from "./about";
 import Image from "next/image";
 import "./hero.css";
 
@@ -46,8 +47,8 @@ export function Hero() {
       </div>
       <div className="section-previews">
         <SelectedWork />
+        <About />
         {[
-          ["about", "About", "The person and principles behind the work."],
           ["experience", "Experience", "A record of roles and collaborations."],
           ["services", "Services", "Software built around real needs."],
         ].map(([id, title, description]) => (
