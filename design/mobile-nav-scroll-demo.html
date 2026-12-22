@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mobile navigation scroll demo</title>
+  <style>
+    @font-face { font-family: League; src: url('../League_Gothic/static/LeagueGothic-Regular.ttf'); }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: #101010; background: #edeae2; font: 15px Arial, sans-serif; }
+    .guide { position: fixed; z-index: 30; top: 10px; left: max(12px, calc((100vw - 780px)/2)); width: min(230px, calc(100vw - 24px)); padding: 14px; background: #fff; box-shadow: 0 8px 28px #0003; border-radius: 14px; }
+    .guide strong { display: block; margin-bottom: 6px; }
+    .guide p { margin: 0 0 10px; font-size: 12px; line-height: 1.3; }
+    .guide button { border: 1px solid #111; background: transparent; border-radius: 20px; padding: 7px 10px; margin: 2px; font-size: 12px; cursor: pointer; }
+    .guide button.active { background: #111; color: white; }
+    .guide .top { display: block; margin-top: 10px; text-decoration: underline; cursor: pointer; font-size: 12px; }
+    .phone { position: relative; width: min(100%, 390px); margin: 0 auto; box-shadow: 0 0 35px #0002; overflow: clip; }
+    .nav { position: fixed; z-index: 20; top: 18px; left: max(5vw, calc((100vw - 390px)/2 + 19px)); width: min(90vw, 352px); height: 45px; display: flex; align-items: center; justify-content: space-between; transition: transform .35s ease, background .35s ease, padding .35s ease, border-radius .35s ease, box-shadow .35s ease; }
+    .nav.hidden { transform: translateY(-90px); }
+    .nav.compact { background: #101010; border-radius: 40px; padding: 0 8px 0 12px; box-shadow: 0 8px 20px #0003; }
+    .nav a { display: flex; align-items: center; text-decoration: none; color: inherit; }
+    .nav img { width: 145px; height: auto; display: block; }
+    .nav .inverse-logo, .nav .mark { display: none; }
+    .nav.compact .primary-logo { display: none; }
+    .nav.compact .inverse-logo { display: block; width: 118px; }
+    .nav.compact.icon-only .inverse-logo { display: none; }
+    .nav.compact.icon-only .mark { display: block; width: 31px; height: 31px; }
+    .menu-button { border: 0; border-radius: 30px; background: #101010; color: white; padding: 9px 13px; font: 13px Arial, sans-serif; cursor: pointer; }
+    .nav.compact .menu-button { background: white; color: #101010; }
+    .menu-panel { display: none; position: fixed; z-index: 19; top: 71px; left: max(5vw, calc((100vw - 390px)/2 + 19px)); width: min(90vw, 352px); padding: 22px; background: #101010; color: white; border-radius: 20px; box-shadow: 0 8px 20px #0003; }
+    .menu-panel.open { display: grid; gap: 15px; }
+    .menu-panel a { color: white; text-decoration: none; font: 27px League, sans-serif; text-transform: uppercase; }
+    .hero { height: 790px; padding: 90px 5% 30px; background: linear-gradient(145deg,#ff9b16 0%,#ffc531 47%,#fff255 100%); position: relative; }
+    .hero::before, .work::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .14; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E"); }
+    .photo { width: 68%; height: 325px; margin-left: auto; overflow: hidden; filter: grayscale(1); }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .kicker { margin: 8px 0 5px; font: 11px monospace; text-transform: uppercase; }
+    .hero h1 { margin: 0; font: clamp(70px, 22vw, 91px)/.95 League, sans-serif; text-transform: uppercase; }
+    .hero h1 span { display: block; }
+    .hero h1 span + span { margin-left: 13%; }
+    .intro { margin: 28px 0 0 6%; font-size: 18px; line-height: 1.3; }
+    .work { position: relative; background: #f5f0e4; min-height: 760px; padding: 100px 7% 60px; }
+    .work h2, .about h2 { font: 66px/.95 League, sans-serif; text-transform: uppercase; margin: 0 0 16px; }
+    .work p, .about p { max-width: 280px; line-height: 1.5; }
+    .project-photo { width: 100%; height: 245px; object-fit: cover; margin: 35px 0; }
+    .about { min-height: 700px; padding: 120px 7%; background: #161616; color: white; }
+    @media (max-width: 799px) { .guide { top: auto; bottom: 10px; left: 10px; width: min(240px, calc(100vw - 20px)); } }
+    @media (min-width: 800px) { .guide { left: calc(50% - 390px); } }
+  </style>
+</head>
+<body>
+  <div class="guide"><strong>Scroll behavior demo</strong><p>Scroll down to hide the header, then scroll up to reveal it. Switch the returning logo below.</p><button id="icon" class="active">Icon only</button><button id="full">Icon + SHREYAN</button><a class="top" href="#top">Back to top ↑</a></div>
+  <div class="phone" id="top">
+    <header class="nav" id="nav"><a href="#top" aria-label="Back to top"><img class="primary-logo" src="../public/brand/logo-primary.svg" alt="Shreyan" /><img class="inverse-logo" src="../public/brand/logo-inverse.svg" alt="Shreyan" /><img class="mark" src="../public/brand/mark-inverse.svg" alt="Shreyan" /></a><button class="menu-button" id="menu">Menu ☰</button></header>
+    <div class="menu-panel" id="panel"><a href="#work">Work</a><a href="#about">About</a><a href="mailto:shreyan.tti@gmail.com">Connect</a></div>
+    <section class="hero"><div class="photo"><img src="../public/hero/T1.jpg" alt="Two people sharing a phone screen" /></div><div class="kicker">Shreyan Sarkar</div><h1><span>Software</span><span>Developer</span></h1><p class="intro">Solving problems with code.<br>Building software that earns trust.</p></section>
+    <section class="work" id="work"><h2>Selected Work</h2><p>A closer look at useful products and the problems they solve.</p><img class="project-photo" src="../public/projects/zen-health/marketing-hero.jpg" alt="Zen Health website" /><h2>Zen Health</h2><p>A longevity platform helping people understand how they age.</p></section>
+    <section class="about" id="about"><h2>About</h2><p>The person and principles behind the work.</p></section>
+  </div>
+  <script>
+    const nav = document.getElementById('nav'); const panel = document.getElementById('panel'); let last = scrollY; let mode = 'icon';
+    function update() { const y = scrollY; nav.classList.toggle('compact', y > 90); nav.classList.toggle('icon-only', mode === 'icon'); if (y < 110 || y < last - 3 || panel.classList.contains('open')) nav.classList.remove('hidden'); else if (y > 300 && y > last + 3) nav.classList.add('hidden'); last = y; }
+    addEventListener('scroll', update, { passive: true }); update();
+    document.getElementById('icon').onclick = () => { mode = 'icon'; document.getElementById('icon').classList.add('active'); document.getElementById('full').classList.remove('active'); update(); };
+    document.getElementById('full').onclick = () => { mode = 'full'; document.getElementById('full').classList.add('active'); document.getElementById('icon').classList.remove('active'); update(); };
+    document.getElementById('menu').onclick = () => { panel.classList.toggle('open'); nav.classList.remove('hidden'); document.getElementById('menu').textContent = panel.classList.contains('open') ? 'Close ×' : 'Menu ☰'; };
+    panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { panel.classList.remove('open'); document.getElementById('menu').textContent = 'Menu ☰'; }));
+  </script>
+</body>
+</html>

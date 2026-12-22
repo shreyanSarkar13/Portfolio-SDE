@@ -3,6 +3,9 @@
 import Image from "next/image";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { defaults, warmPalette } from "@/theme";
+import { Mesh } from "./mesh";
 import "./floating-nav.css";
 
 const sections = ["Work", "About", "Experience", "Services"];
@@ -21,6 +24,7 @@ const socials = [
 ];
 
 export function FloatingNav() {
+  const reduceMotion = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState("");
@@ -213,13 +217,29 @@ export function FloatingNav() {
           {menuOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
       </header>
+      <AnimatePresence>
       {menuOpen && (
-        <div className="mobile-navigation" id="mobile-navigation">
-          <nav aria-label="Mobile navigation">
+        <motion.div
+          className="mobile-navigation"
+          id="mobile-navigation"
+          role="dialog"
+          aria-label="Mobile navigation"
+          aria-modal="true"
+          initial={reduceMotion ? false : { opacity: 0, y: -28 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduceMotion ? undefined : { opacity: 0, y: -18 }}
+          transition={{ duration: reduceMotion ? 0 : 0.38, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Mesh {...defaults} palette={warmPalette} paused={reduceMotion !== false} />
+          <div className="mobile-navigation-content">
+          <a className="mobile-navigation-brand" href="#home" onClick={jump} aria-label="Shreyan, back to top">
+            <Image src="/brand/logo-primary.svg" alt="Shreyan" width={190} height={51} />
+          </a>
+          <nav aria-label="Mobile navigation links">
             {sections.map((label, i) => (
-              <a key={label} href={`#${label.toLowerCase()}`} onClick={jump}>
+              <a key={label} href={`#${label.toLowerCase()}`} onClick={jump} style={{ "--item-index": i } as React.CSSProperties}>
                 <small>0{i + 1}</small>
-                {label}
+                <span>{label}</span><ArrowUpRight aria-hidden="true" />
               </a>
             ))}
             <button
@@ -230,7 +250,7 @@ export function FloatingNav() {
               aria-controls="mobile-contact-strip"
               onClick={() => setContactOpen(!contactOpen)}
             >
-              <small>05</small>Connect
+              <small>05</small><span>Connect</span><ArrowUpRight aria-hidden="true" />
             </button>
             {contactOpen && (
               <div className="mobile-contact-strip" id="mobile-contact-strip">
@@ -258,8 +278,11 @@ export function FloatingNav() {
               </div>
             )}
           </nav>
-        </div>
+          <div className="mobile-navigation-footer"><span>SHREYAN SARKAR</span><span>KOLKATA, WEST BENGAL</span></div>
+          </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </>
   );
 }

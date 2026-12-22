@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selected Work · Design preview</title>
+<style>
+@font-face{font-family:League;src:url('../League_Gothic/LeagueGothic-Regular-VariableFont_wdth.ttf')}
+*{box-sizing:border-box}
+body{margin:0;color:#101010;font:16px/1.5 system-ui,sans-serif;background:#f6f4ec}
+.mesh{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 85% 24%,#faf8f1,transparent 60%),radial-gradient(ellipse at 20% 88%,#e9e5da,transparent 58%),linear-gradient(112deg,#e4e0d5,#efede4 32%,#f6f4ec 64%,#faf8f1);background-size:125% 125%;animation:drift 9.6s ease-in-out infinite alternate}
+.mesh:after{content:"";position:absolute;inset:0;opacity:.17;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='4' intercept='-1.5'/%3E%3CfeFuncG type='linear' slope='4' intercept='-1.5'/%3E%3CfeFuncB type='linear' slope='4' intercept='-1.5'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes drift{to{background-position:100% 75%}}
+main{width:min(1200px,90vw);margin:clamp(42px,8vw,110px) auto}
+h1,h2{font:400 clamp(58px,10vw,144px)/.88 League,Impact,sans-serif;text-transform:uppercase;margin:0}
+h1{margin-bottom:28px}
+article{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);align-items:center;gap:28px;padding:clamp(23px,4vw,58px);animation:enter .55s ease-out both}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}}
+.story{position:relative;z-index:1}
+h2{font-size:clamp(56px,7vw,108px);white-space:nowrap;width:max-content;max-width:calc(100% + 54px);padding:0 12px 5px 0}
+.summary{max-width:35ch;font-size:clamp(16px,1.7vw,21px)}
+.role{max-width:35ch;color:#4a4841}
+.stack{font-size:13px;color:#4a4841}
+.visit{display:inline-flex;gap:16px;border-radius:40px;padding:11px 17px;background:#101010;color:white;text-decoration:none;margin-top:8px}
+figure{margin:0;min-width:0}
+.frame{overflow:hidden;background:#151d1b;color:#fff;border-radius:8px}
+.address{padding:8px 15px;font:12px monospace;color:#f4f4f4;background:#242b2a}
+.screen{position:relative;aspect-ratio:16/10;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 75% 50%,#31514a,#131c1a 73%)}
+.screen p{max-width:17ch;text-align:center;font-size:clamp(17px,2.65vw,36px);font-weight:650;line-height:1.15}
+iframe{position:absolute;inset:0;width:142.857%;height:142.857%;transform:scale(.7);transform-origin:top left;border:0;pointer-events:none;transition:transform .3s}
+.screen:hover iframe{transform:scale(.71)}
+figcaption{margin-top:8px;color:#4a4841;font-size:12px}
+@media(max-width:740px){article{grid-template-columns:1fr}h2{max-width:100%;white-space:normal}.screen{aspect-ratio:16/11}}
+@media(prefers-reduced-motion:reduce){.mesh,article{animation:none}iframe{transition:none}.screen:hover iframe{transform:scale(.7)}}
+nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+nav label{font-weight:650;margin-right:4px}
+nav button,nav select{font:inherit;min-height:44px;border:1px solid #101010;border-radius:24px;padding:0 15px;background:#f6f4ec;color:#101010}
+nav button{background:#101010;color:white;cursor:pointer}
+nav button:disabled{opacity:.35;cursor:default}
+article{scroll-margin-top:76px;padding-inline:0;border-bottom:1px solid #10101030;animation:none}
+nav{position:sticky;top:8px;z-index:3;width:fit-content;max-width:100%;background:#f6f4ec;padding:8px;border-radius:24px}
+article:focus-visible{outline:2px solid #101010;outline-offset:4px}
+article:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,3fr)}
+#placeholder-title{white-space:normal;max-width:100%;font-size:clamp(48px,5vw,78px)}
+article:nth-of-type(even) figure{grid-column:1;grid-row:1}
+article:nth-of-type(even) .story{grid-column:2;grid-row:1}
+.screen img{display:block;width:100%;height:100%;object-fit:cover}
+.placeholder{background:#dedbd1;color:#413e37}
+@media(max-width:740px){article:nth-of-type(even){grid-template-columns:1fr}article:nth-of-type(even) figure,article:nth-of-type(even) .story{grid-column:auto;grid-row:auto}}
+</style>
+<div class="mesh" aria-hidden="true"></div>
+<main>
+  <h1>Selected work</h1>
+  <nav aria-label="Project navigation">
+    <button type="button" id="previous" aria-label="Previous project">←</button>
+    <button type="button" id="next" aria-label="Next project">→</button>
+  </nav>
+  <article id="zen-health" aria-labelledby="zen-title" tabindex="-1">
+    <div class="story">
+      <h2 id="zen-title">Zen Health</h2>
+      <p class="summary">Zen Health is a longevity platform that brings lab results and biological age estimates together so people can track changes between checkups and wellness providers can plan follow-up.</p>
+      <p class="role">My role: Co-built the marketing site and contributed to the product frontend.</p>
+      <p class="stack">Next.js · Tailwind CSS</p>
+      <a class="visit" href="https://zenhealth.io/">Visit site <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure>
+      <div class="frame">
+        <div class="address">zenhealth.io</div>
+        <div class="screen">
+          <img src="../public/projects/zen-health/marketing-hero.jpg" alt="Zen Health marketing homepage">
+        </div>
+      </div>
+      <figcaption>Marketing homepage</figcaption>
+    </figure>
+  </article>
+  <article id="placeholder" aria-labelledby="placeholder-title" tabindex="-1">
+    <div class="story">
+      <h2 id="placeholder-title">Placeholder project</h2>
+      <p class="summary">A short description of the problem this project solves and the value it brings.</p>
+      <p class="role">My role: A short line about the contribution.</p>
+    </div>
+    <figure>
+      <div class="frame screen placeholder"><p>Project screenshot</p></div>
+      <figcaption>Placeholder visual</figcaption>
+    </figure>
+  </article>
+</main>
+<script>
+const projects = Array.from(document.querySelectorAll("article"));
+let currentProject = 0;
+const previous = document.querySelector('#previous');
+const next = document.querySelector('#next');
+
+function selectProject(index) {
+  currentProject = index;
+  previous.disabled = index === 0;
+  next.disabled = index === projects.length - 1;
+}
+
+function jumpToProject(index) {
+  const project = projects[index];
+  if (!project) return;
+  selectProject(index);
+  project.focus({ preventScroll: true });
+  project.scrollIntoView({
+    block: 'start',
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+  });
+}
+
+previous.addEventListener('click', () => jumpToProject(currentProject - 1));
+next.addEventListener('click', () => jumpToProject(currentProject + 1));
+selectProject(0);
+</script>
+</html>
+
+
+

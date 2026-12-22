@@ -2,6 +2,8 @@ import { PhotoCarousel } from "./photo-carousel";
 import { Globe2, ArrowUpRight } from "lucide-react";
 import { ThemePreview } from "./theme-preview";
 import { FloatingNav } from "./floating-nav";
+import { SelectedWork } from "./selected-work";
+import Image from "next/image";
 import "./hero.css";
 
 const contact = "mailto:shreyan.tti@gmail.com";
@@ -11,7 +13,11 @@ export function Hero() {
     <ThemePreview>
       <FloatingNav />
       <div className="poster role" id="home">
-        <div aria-hidden="true" />
+        <div className="hero-header-space">
+          <a className="mobile-hero-brand" href="#home" aria-label="Shreyan, back to top">
+            <Image src="/brand/logo-primary.svg" alt="Shreyan" width={190} height={51} priority />
+          </a>
+        </div>
         <section className="composition" aria-label="Introduction">
           <PhotoCarousel />
           <div className="type">
@@ -39,8 +45,8 @@ export function Hero() {
         </footer>
       </div>
       <div className="section-previews">
+        <SelectedWork />
         {[
-          ["work", "Selected work", "Project stories will go here."],
           ["about", "About", "The person and principles behind the work."],
           ["experience", "Experience", "A record of roles and collaborations."],
           ["services", "Services", "Software built around real needs."],

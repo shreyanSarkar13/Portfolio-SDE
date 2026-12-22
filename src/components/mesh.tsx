@@ -2,31 +2,36 @@
 import { useEffect, useRef } from "react";
 import { gradient } from "@/theme";
 
-const stops = gradient.map((hex) =>
-  [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)),
-);
-const ramp = Array.from({ length: 1025 }, (_, i) => {
-  const j = Math.min(3, i >> 8);
-  return stops[j].map((v, c) =>
-    Math.round(v + (stops[j + 1][c] - v) * (i / 256 - j)),
+function createRamp(palette: readonly string[]) {
+  const stops = palette.map((hex) =>
+    [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)),
   );
-});
+  return Array.from({ length: 1025 }, (_, i) => {
+    const j = Math.min(3, i >> 8);
+    return stops[j].map((v, c) =>
+      Math.round(v + (stops[j + 1][c] - v) * (i / 256 - j)),
+    );
+  });
+}
 
 export function Mesh({
   speed,
   movement,
   grain,
   paused,
+  palette = gradient,
 }: {
   speed: number;
   movement: number;
   grain: number;
   paused: boolean;
+  palette?: readonly string[];
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const phase = useRef(0);
   const pointer = useRef({ x: 0.5, y: 0.5, strength: 0 });
   useEffect(() => {
+    const ramp = createRamp(palette);
     const target = canvas.current!;
     const ctx = target.getContext("2d", { alpha: false })!;
     const width = target.width,
@@ -100,13 +105,13 @@ export function Mesh({
       window.removeEventListener("pointermove", move);
       document.documentElement.removeEventListener("pointerleave", leave);
     };
-  }, [speed, movement, paused]);
+  }, [speed, movement, paused, palette]);
   return (
     <div
       aria-hidden="true"
       className="mesh"
       style={{
-        backgroundImage: "linear-gradient(to right," + gradient.join(",") + ")",
+        backgroundImage: "linear-gradient(to right," + palette.join(",") + ")",
       }}
     >
       <canvas width="256" height="160" ref={canvas} />

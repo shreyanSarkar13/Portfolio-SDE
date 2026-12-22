@@ -13,6 +13,9 @@ aside {
   padding: clamp(22px, 4vh, 54px) 5vw;
   overflow: hidden;
 }
+.poster .mobile-hero-brand {
+  display: none;
+}
 .poster header,
 .poster footer,
 .poster nav,
@@ -295,6 +298,63 @@ h1 span {
   }
   .brand {
     font-size: 27px;
+  }
+}
+@media (max-width: 760px) {
+  .hero-header-space {
+    height: 52px;
+  }
+  .composition {
+    align-self: start;
+    justify-content: flex-start;
+    margin: 10px auto 0;
+  }
+  .poster .mobile-hero-brand {
+    display: inline-flex;
+    align-items: center;
+    width: clamp(116px, 37vw, 156px);
+    height: 45px;
+  }
+  .mobile-hero-brand img {
+    width: 100%;
+    height: auto;
+  }
+}
+@media (max-width: 615px), (max-width: 760px) and (max-aspect-ratio: 9/10) {
+  .intro,
+  .role .intro {
+    margin-top: 3.5cqw;
+  }
+  .poster footer {
+    margin-top: clamp(20px, 3svh, 32px);
+  }
+}
+@media (max-width: 615px) {
+  .kicker {
+    position: static;
+    transform: none;
+    margin: 0 0 2cqw 0;
+    font-size: clamp(11px, 2.8cqw, 13px);
+  }
+  .kicker::before {
+    width: 18px;
+  }
+}
+@media (max-width: 390px) {
+  .poster footer {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: clamp(7px, 2.5vw, 9px);
+  }
+  .poster footer span {
+    white-space: nowrap;
+    gap: 4px;
+  }
+  .poster footer svg {
+    width: 13px;
+    height: 13px;
+    flex: none;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mobile hero logo options</title>
+  <style>
+    @font-face { font-family: League; src: url('../League_Gothic/static/LeagueGothic-Regular.ttf'); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #eeeae0; color: #101010; font: 15px Arial, sans-serif; }
+    .page { max-width: 1020px; margin: auto; padding: 30px 20px 50px; }
+    h1 { margin: 0 0 7px; font: 48px/.95 League, sans-serif; text-transform: uppercase; }
+    p { margin: 0 0 22px; line-height: 1.45; }
+    .toolbar { display: flex; align-items: center; gap: 10px; margin: 0 0 25px; flex-wrap: wrap; }
+    .toolbar span { margin-right: 5px; font-weight: 700; }
+    .toolbar button { border: 1px solid #171717; background: transparent; padding: 9px 15px; border-radius: 30px; cursor: pointer; }
+    .toolbar button.active { color: white; background: #171717; }
+    .grid { display: flex; align-items: start; gap: 28px; flex-wrap: wrap; }
+    .option { flex: 1 1 420px; min-width: 0; }
+    h2 { margin: 0 0 6px; font-size: 20px; }
+    .note { font-size: 13px; color: #47433a; min-height: 40px; }
+    .phone-wrap { overflow: auto; padding: 0 0 8px; }
+    .phone { width: 375px; height: 710px; position: relative; overflow: hidden; border: 1px solid #222; border-radius: 24px; background: linear-gradient(145deg,#ff9b16 0%,#ffc531 48%,#fff255 100%); box-shadow: 0 14px 35px #0002; transition: width .25s; }
+    .phone::before { content: ''; position: absolute; inset: 0; opacity: .17; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E"); z-index: 5; }
+    .header { position: absolute; z-index: 4; top: 20px; left: 5%; right: 5%; display: flex; align-items: center; justify-content: space-between; }
+    .lockup { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .lockup img { width: 30px; height: 30px; }
+    .lockup strong { font: 34px/.9 League, sans-serif; }
+    .menu { background: #101010; color: white; border-radius: 99px; padding: 9px 13px; font-size: 12px; }
+    .photo { position: absolute; top: 88px; right: 0; width: 68%; height: 340px; overflow: hidden; background: #ccc; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: grayscale(1); }
+    .title { position: absolute; z-index: 3; top: 328px; left: 4%; right: 0; font: 88px/.91 League, sans-serif; text-transform: uppercase; letter-spacing: -.015em; }
+    .title span { display: block; }
+    .title span + span { margin-left: 14%; }
+    .intro { position: absolute; left: 9%; right: 4%; top: 535px; font-size: 17px; line-height: 1.25; letter-spacing: -.025em; }
+    .intro p { margin: 0 0 18px; }
+    .cta { display: inline-block; background: #101010; color: white; border-radius: 50px; padding: 12px 21px; font-size: 15px; }
+    .footer { position: absolute; bottom: 17px; left: 5%; right: 5%; display: flex; justify-content: space-between; font: 10px monospace; text-transform: uppercase; }
+    .a .lockup strong { font-size: 30px; }
+    .a .lockup img { width: 27px; height: 27px; }
+    .a .photo { top: 55px; }
+    .b .photo { top: 104px; height: 326px; }
+    .b .title { top: 343px; }
+    .b .intro { top: 545px; }
+    @media (max-width: 600px) { .page { padding: 22px 14px; } .option { flex-basis: 100%; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Mobile logo placement</h1>
+    <p>Both options use your symbol with SHREYAN in the top left. The repeated name above “Software Developer” is removed.</p>
+    <div class="toolbar"><span>Preview width</span><button data-width="320">320 px</button><button data-width="375" class="active">375 px</button><button data-width="430">430 px</button></div>
+    <div class="grid">
+      <section class="option"><h2>A · Keep the photo high</h2><p class="note">A smaller lockup fits beside the existing photo position.</p><div class="phone-wrap"><div class="phone a"><div class="header"><div class="lockup"><img src="../public/brand/mark-primary.svg" alt="" /><strong>SHREYAN</strong></div><span class="menu">Menu ☰</span></div><div class="photo"><img src="../public/hero/T1.jpg" alt="Two people using a phone" /></div><div class="title"><span>Software</span><span>Developer</span></div><div class="intro"><p>Solving problems with code.<br>Building software that earns trust.</p><span class="cta">Let's talk ↗</span></div><div class="footer"><span>Kolkata, West Bengal</span><span>Open to roles & projects</span></div></div></div></section>
+      <section class="option"><h2>B · Lower the photo</h2><p class="note">A little clear space above the photo gives the lockup more presence.</p><div class="phone-wrap"><div class="phone b"><div class="header"><div class="lockup"><img src="../public/brand/mark-primary.svg" alt="" /><strong>SHREYAN</strong></div><span class="menu">Menu ☰</span></div><div class="photo"><img src="../public/hero/T1.jpg" alt="Two people using a phone" /></div><div class="title"><span>Software</span><span>Developer</span></div><div class="intro"><p>Solving problems with code.<br>Building software that earns trust.</p><span class="cta">Let's talk ↗</span></div><div class="footer"><span>Kolkata, West Bengal</span><span>Open to roles & projects</span></div></div></div></section>
+    </div>
+  </main>
+  <script>document.querySelectorAll('[data-width]').forEach(button => button.addEventListener('click', () => { document.querySelectorAll('.phone').forEach(phone => phone.style.width = button.dataset.width + 'px'); document.querySelectorAll('[data-width]').forEach(item => item.classList.toggle('active', item === button)); }));</script>
+</body>
+</html>
