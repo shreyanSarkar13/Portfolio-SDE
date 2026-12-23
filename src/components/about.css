@@ -16,16 +16,6 @@
   margin-inline: auto;
 }
 
-.about-bottomline {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  font: 11px/1.4 var(--font-geist-mono), monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .about-intro-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
@@ -109,12 +99,6 @@
   line-height: 1.5;
 }
 
-.about-bottomline {
-  border-top: 1px solid #e8e4da50;
-  padding-top: 17px;
-  color: #cbc8bf;
-}
-
 @media (max-width: 760px) {
   .about-section {
     padding: 28px 5vw;
@@ -147,9 +131,6 @@
   .about-focus-item h3 {
     font-size: 40px;
   }
-  .about-bottomline {
-    margin-top: 34px;
-  }
 }
 
 @media (max-width: 390px) {
@@ -158,8 +139,5 @@
   }
   .about-description {
     margin-left: 0;
-  }
-  .about-bottomline {
-    font-size: 9px;
   }
 }

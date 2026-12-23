@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Experience horizontal scroll concept</title>
+  <style>
+    @font-face { font-family: League; src: url('../League_Gothic/static/LeagueGothic-Regular.ttf'); }
+    :root { --ink:#141816; --amber:#dfa548; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#e5e8e0; font-family:Arial,sans-serif; }
+    .note { max-width:480px; margin:auto; padding:16px 5vw; color:#47534e; font-size:13px; line-height:1.4; }
+    .experience { position:relative; isolation:isolate; max-width:480px; margin:auto; overflow:clip; background:#dbe1db; }
+    .mesh { position:absolute; z-index:-2; inset:-20%; background:radial-gradient(ellipse at 13% 15%,#f4f5e9 0,transparent 40%),radial-gradient(ellipse at 80% 74%,#abbcb9 0,transparent 44%),linear-gradient(120deg,#cbd6d0,#e4e7de 48%,#c3d0cb); animation:drift 17s ease-in-out infinite alternate; }
+    .grain { position:absolute; z-index:-1; inset:0; opacity:.17; pointer-events:none; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='4' intercept='-1.5'/%3E%3CfeFuncG type='linear' slope='4' intercept='-1.5'/%3E%3CfeFuncB type='linear' slope='4' intercept='-1.5'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3CfeFuncR type='linear' slope='4' intercept='-1.5'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    @keyframes drift { from { transform:translate(-2%,-1%) rotate(-2deg) scale(1); } to { transform:translate(2%,2%) rotate(2deg) scale(1.06); } }
+    .intro { padding:40px 5vw 60px; }
+    h1 { margin:0 0 24px; font:clamp(82px,22vw,110px)/.83 League,sans-serif; text-transform:uppercase; }
+    h1 span { display:block; }
+    h1 span:nth-child(2) { margin-left:14%; color:#b16c18; }
+    .intro p { margin:0 0 50px; font-size:18px; line-height:1.45; }
+    .role { padding:23px 0 0; border-top:1px solid #14181680; }
+    .date { margin:0 0 12px; font:10px monospace; letter-spacing:.06em; text-transform:uppercase; }
+    .role h2 { margin:0; font:clamp(49px,13vw,64px)/.95 League,sans-serif; text-transform:uppercase; }
+    .company { font-size:.47em; white-space:nowrap; }
+    .hint { display:flex; justify-content:space-between; gap:14px; padding-top:55px; font:11px monospace; letter-spacing:.07em; text-transform:uppercase; }
+    .horizontal { position:relative; height:300svh; }
+    .stage { position:sticky; top:0; height:100svh; overflow:hidden; background:#dbe1db; }
+    .track { display:flex; width:300%; height:100%; will-change:transform; }
+    .slide { display:flex; flex:0 0 33.333333%; width:33.333333%; height:100%; min-width:0; }
+    .visual { position:relative; flex:0 0 43%; min-width:0; height:100%; padding:clamp(18px,5vw,26px) clamp(12px,4vw,22px); overflow:hidden; background:#1a2220; color:#f0efe5; }
+    .visual-top { display:flex; justify-content:space-between; gap:6px; font:9px monospace; letter-spacing:.06em; text-transform:uppercase; }
+    .visual-index { display:block; margin:clamp(48px,12svh,95px) 0 0; color:#e4b766; font:clamp(88px,24vw,118px)/.8 League,sans-serif; }
+    .visual-label { display:block; max-width:100%; margin-top:17px; font:clamp(28px,8vw,38px)/.9 League,sans-serif; text-transform:uppercase; overflow-wrap:normal; }
+    .visual svg { position:absolute; left:9%; bottom:13%; width:80%; max-height:26%; color:#e4b766; }
+    .visual svg * { vector-effect:non-scaling-stroke; }
+    .copy { display:flex; flex-direction:column; justify-content:center; flex:0 0 57%; min-width:0; padding:25px clamp(13px,4vw,24px); }
+    .copy small { display:block; margin-bottom:24px; color:#805d2e; font:10px monospace; letter-spacing:.06em; text-transform:uppercase; }
+    .copy h3 { margin:0 0 20px; font:clamp(42px,11vw,57px)/.9 League,sans-serif; text-transform:uppercase; overflow-wrap:normal; }
+    .copy p { margin:20px 0 0; font-size:clamp(15px,4vw,18px); line-height:1.42; letter-spacing:-.015em; }
+    .progress { position:absolute; z-index:2; right:4%; bottom:15px; width:53%; display:flex; gap:5px; }
+    .progress span { height:3px; flex:1; background:#465e5740; transition:background .25s; }
+    .progress span.active { background:#b16c18; }
+    .after { padding:55px 5vw 65px; }
+    .stack { display:flex; flex-wrap:wrap; gap:7px 12px; padding-top:25px; border-top:1px solid #14181670; }
+    .stack b { width:100%; margin-bottom:6px; font:10px monospace; letter-spacing:.08em; text-transform:uppercase; }
+    .stack span { font:24px League,sans-serif; text-transform:uppercase; }
+    .stack span:not(:last-child)::after { content:' /'; color:#b16c18; }
+    @media (max-width:360px) { .visual { flex-basis:41%; } .copy { flex-basis:59%; } .visual-label { font-size:27px; } .copy h3 { font-size:40px; } .copy p { font-size:15px; } }
+    @media (prefers-reduced-motion:reduce) { .mesh { animation:none; } .horizontal { height:auto; } .stage { position:static; height:auto; overflow:visible; } .track { display:block; width:100%; transform:none!important; } .slide { width:100%; min-height:85svh; } }
+  </style>
+</head>
+<body>
+  <p class="note">Mobile Experience concept · Scroll down normally. The three panels move sideways while this section is in view.</p>
+  <section class="experience"><div class="mesh" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+    <div class="intro"><h1><span>Work</span><span>in</span><span>motion.</span></h1><p>Building clear experiences and dependable product foundations in a healthcare-focused startup.</p><div class="role"><div class="date">Jul 2026 — Jan 2027 (planned)</div><h2>Full Stack<br>Developer Intern <span class="company">- RevMaxx Voice AI</span></h2></div><div class="hint"><span>01 / 03</span><span>Scroll down to explore ↓</span></div></div>
+    <div class="horizontal"><div class="stage"><div class="track">
+      <article class="slide"><div class="visual"><div class="visual-top"><span>In practice</span><span>01 / 03</span></div><span class="visual-index">01</span><span class="visual-label">Marketing Website</span><svg viewBox="0 0 210 150" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="13" y="15" width="184" height="120" rx="4"/><path d="M13 38h184M25 27h8m9 0h8m9 0h8M31 61h88M31 74h70M31 87h80M31 113h42"/><rect x="139" y="57" width="39" height="54"/></svg></div><div class="copy"><small>01 / Marketing Website</small><h3>Clear product communication.</h3><p>Built a modern marketing website that helps businesses understand the voice AI product and where it could fit their operations.</p></div></article>
+      <article class="slide"><div class="visual"><div class="visual-top"><span>In practice</span><span>02 / 03</span></div><span class="visual-index">02</span><span class="visual-label">Product Frontend</span><svg viewBox="0 0 210 150" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="13" y="15" width="184" height="120" rx="4"/><path d="M65 15v120M13 38h184M27 56h24M27 70h21M27 84h26M27 98h18M84 57h96M84 69h65M84 88h45M84 111h95"/><circle cx="158" cy="94" r="15"/></svg></div><div class="copy"><small>02 / Product Frontend</small><h3>Interactive product experience.</h3><p>Developed an interactive product frontend with responsive interfaces and integrations that bring product data into the experience.</p></div></article>
+      <article class="slide"><div class="visual"><div class="visual-top"><span>In practice</span><span>03 / 03</span></div><span class="visual-index">03</span><span class="visual-label">Backend</span><svg viewBox="0 0 210 150" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M45 40 105 73l61-39M45 40v75l60-42m61-39v80l-61-41m-60 42 60-42 61 41"/><rect x="23" y="20" width="44" height="39" rx="4"/><rect x="83" y="53" width="44" height="39" rx="4"/><rect x="144" y="16" width="44" height="39" rx="4"/><rect x="144" y="95" width="44" height="39" rx="4"/><rect x="23" y="96" width="44" height="39" rx="4"/></svg></div><div class="copy"><small>03 / Backend</small><h3>API and data integration.</h3><p>Created RESTful APIs and connected the product to a Neon database to support its working features.</p></div></article>
+    </div><div class="progress" aria-hidden="true"><span class="active"></span><span></span><span></span></div></div></div>
+    <div class="after"><div class="stack"><b>Tools & technologies</b><span>Next.js</span><span>React</span><span>Tailwind CSS</span><span>TanStack Query</span><span>Lucide</span><span>Neon</span></div></div>
+  </section>
+  <script>
+    const horizontal=document.querySelector('.horizontal'),stage=document.querySelector('.stage'),track=document.querySelector('.track'),bars=[...document.querySelectorAll('.progress span')];let scheduled=false;
+    function update(){scheduled=false;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const rect=horizontal.getBoundingClientRect(),distance=horizontal.offsetHeight-innerHeight;const progress=Math.max(0,Math.min(1,-rect.top/Math.max(1,distance)));track.style.transform='translate3d('+(-progress*2*stage.clientWidth)+'px,0,0)';const active=Math.round(progress*2);bars.forEach((bar,index)=>bar.classList.toggle('active',index<=active));}
+    addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update)}},{passive:true});addEventListener('resize',update);update();
+  </script>
+</body>
+</html>

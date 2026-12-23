@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Experience scroll concept</title>
+  <style>
+    @font-face { font-family: League; src: url('../League_Gothic/static/LeagueGothic-Regular.ttf'); }
+    :root { --ink:#141816; --concrete:#dbe1db; --amber:#d28b28; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:#ebece6; font-family:Arial,sans-serif; }
+    .note { max-width:1280px; margin:auto; padding:20px 5vw; color:#525b55; font-size:13px; }
+    .experience { position:relative; isolation:isolate; overflow:hidden; padding:clamp(48px,6vw,88px) 5vw; background:var(--concrete); }
+    .mesh { position:absolute; z-index:-2; inset:-25%; background:radial-gradient(ellipse at 13% 15%,#f4f5e9 0,transparent 40%),radial-gradient(ellipse at 80% 74%,#abbcb9 0,transparent 44%),linear-gradient(120deg,#cbd6d0,#e4e7de 48%,#c3d0cb); animation:drift 17s ease-in-out infinite alternate; }
+    .grain { position:absolute; z-index:-1; inset:0; opacity:.17; pointer-events:none; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='4' intercept='-1.5'/%3E%3CfeFuncG type='linear' slope='4' intercept='-1.5'/%3E%3CfeFuncB type='linear' slope='4' intercept='-1.5'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    @keyframes drift { from { transform:translate(-2%,-1%) rotate(-2deg) scale(1); } to { transform:translate(2%,2%) rotate(2deg) scale(1.06); } }
+    .wrap { max-width:1280px; margin:auto; }
+    .intro { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:clamp(30px,6vw,100px); align-items:end; margin-bottom:clamp(60px,8vw,115px); }
+    .section-label { display:inline-flex; align-items:center; gap:10px; margin-bottom:clamp(26px,4vw,55px); font:11px monospace; letter-spacing:.12em; }
+    .section-label::before { content:''; width:7px; height:7px; background:var(--amber); transform:rotate(45deg); }
+    h1 { margin:0; font:clamp(100px,13.5vw,205px)/.82 League,sans-serif; text-transform:uppercase; letter-spacing:-.018em; }
+    h1 span { display:block; }
+    h1 span:nth-child(2) { margin-left:14%; color:#b16c18; }
+    .intro-copy { max-width:390px; font-size:clamp(18px,1.8vw,25px); line-height:1.4; letter-spacing:-.025em; padding-bottom:8px; }
+    .intro-copy p { margin:0; }
+    .role { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); gap:clamp(30px,6vw,105px); border-top:1px solid #171b1780; padding:clamp(26px,3vw,45px) 0 clamp(70px,8vw,110px); }
+    .role .date { font:11px monospace; letter-spacing:.08em; text-transform:uppercase; }
+    .role h2 { margin:12px 0 0; font:clamp(58px,6vw,94px)/.88 League,sans-serif; text-transform:uppercase; }
+    .role .company { display:inline-flex; align-items:center; gap:10px; align-self:end; font-weight:700; font-size:clamp(18px,2vw,25px); }
+    .role .company::before { content:''; width:25px; height:2px; background:var(--amber); }
+    .story { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); gap:clamp(35px,7vw,115px); align-items:start; }
+    .visual { position:sticky; top:clamp(24px,10svh,95px); min-height:440px; background:#1a2220; color:#f0efe5; padding:clamp(23px,3vw,42px); overflow:hidden; box-shadow:12px 12px 0 #8e9e952c; }
+    .visual::before { content:''; position:absolute; inset:0; opacity:.12; background:radial-gradient(circle at 20% 20%,#8fa7a0,transparent 50%); pointer-events:none; }
+    .visual-top { display:flex; justify-content:space-between; gap:20px; font:11px monospace; letter-spacing:.08em; text-transform:uppercase; }
+    .visual-index { font:clamp(90px,10vw,150px)/.8 League,sans-serif; margin:30px 0 0; color:#e4b766; }
+    .visual-title { font:clamp(32px,4vw,58px)/.92 League,sans-serif; text-transform:uppercase; margin:8px 0 0; }
+    .diagram { position:absolute; right:4%; bottom:7%; width:54%; max-height:45%; opacity:0; transform:translateY(18px) rotate(-4deg); transition:opacity .45s,transform .55s; }
+    .diagram.active { opacity:1; transform:translateY(0) rotate(0); }
+    .diagram * { vector-effect:non-scaling-stroke; }
+    .chapters { border-top:1px solid #1b211d80; }
+    .chapter { min-height:64svh; display:flex; flex-direction:column; justify-content:center; padding:clamp(35px,5vw,70px) 0; border-bottom:1px solid #1b211d80; opacity:.45; transition:opacity .35s; }
+    .chapter.active { opacity:1; }
+    .chapter .number { display:flex; justify-content:space-between; margin-bottom:clamp(40px,5vw,75px); font:11px monospace; letter-spacing:.08em; }
+    .chapter .number span:last-child { color:#835b25; }
+    .chapter h3 { margin:0 0 22px; font:clamp(65px,7vw,110px)/.88 League,sans-serif; text-transform:uppercase; }
+    .chapter p { max-width:590px; margin:0; font-size:clamp(19px,2.2vw,30px); line-height:1.36; letter-spacing:-.03em; }
+    .stack { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 18px; padding-top:clamp(45px,6vw,80px); }
+    .stack b { margin-right:12px; font:11px monospace; letter-spacing:.08em; text-transform:uppercase; }
+    .stack span { font:clamp(20px,2vw,29px) League,sans-serif; text-transform:uppercase; }
+    .stack span:not(:last-child)::after { content:' /'; color:#b16c18; }
+    @media (max-width:800px) { .intro,.role,.story { grid-template-columns:1fr; } .intro { gap:30px; margin-bottom:70px; } h1 { font-size:clamp(92px,20vw,155px); } .role { gap:24px; padding-bottom:65px; } .role h2 { max-width:420px; } .visual { top:12px; min-height:230px; z-index:2; padding:22px; } .visual-index { font-size:92px; margin:15px 0 0; } .visual-title { font-size:34px; } .diagram { width:35%; bottom:12%; } .chapter { min-height:56svh; padding:25px 0 40px; } }
+    @media (max-width:430px) { .experience { padding:40px 5vw 55px; } .section-label { margin-bottom:40px; } h1 { font-size:22vw; } .intro-copy { font-size:18px; } .role h2 { font-size:64px; } .visual { min-height:205px; } .visual-index { font-size:78px; margin:14px 0 0; } .visual-title { font-size:30px; } .diagram { width:41%; bottom:11%; } .chapter { min-height:57svh; } .chapter h3 { font-size:60px; } .chapter p { font-size:22px; } .stack { gap:7px 12px; } .stack b { width:100%; margin-bottom:5px; } }
+    @media (prefers-reduced-motion:reduce) { .mesh { animation:none; } .diagram,.chapter { transition:none; } }
+  </style>
+</head>
+<body>
+  <div class="note">Experience concept · Scroll through Marketing, Product, and Backend. No tabs to click.</div>
+  <section class="experience"><div class="mesh" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div class="wrap">
+    <div class="intro"><div><div class="section-label">EXPERIENCE / 03</div><h1><span>WORK</span><span>IN</span><span>MOTION.</span></h1></div><div class="intro-copy"><p>Building clear experiences and dependable product foundations in a healthcare-focused startup.</p></div></div>
+    <div class="role"><div><div class="date">JUL 2026 — JAN 2027 (PLANNED)</div><h2>FULL STACK<br>DEVELOPER INTERN</h2></div><div class="company">RevMaxx Voice AI</div></div>
+    <div class="story"><div class="visual" aria-live="polite"><div class="visual-top"><span>IN PRACTICE</span><span id="visual-count">01 / 03</span></div><div class="visual-index" id="visual-index">01</div><div class="visual-title" id="visual-title">MARKETING</div>
+      <svg class="diagram active" data-diagram="0" viewBox="0 0 210 150" fill="none" stroke="#e4b766" stroke-width="2" aria-hidden="true"><rect x="13" y="15" width="184" height="120" rx="4"/><path d="M13 38h184M25 27h8m9 0h8m9 0h8M31 61h88M31 74h70M31 87h80M31 113h42"/><rect x="139" y="57" width="39" height="54"/></svg>
+      <svg class="diagram" data-diagram="1" viewBox="0 0 210 150" fill="none" stroke="#e4b766" stroke-width="2" aria-hidden="true"><rect x="13" y="15" width="184" height="120" rx="4"/><path d="M65 15v120M13 38h184M27 56h24M27 70h21M27 84h26M27 98h18M84 57h96M84 69h65M84 88h45M84 111h95"/><circle cx="158" cy="94" r="15"/></svg>
+      <svg class="diagram" data-diagram="2" viewBox="0 0 210 150" fill="none" stroke="#e4b766" stroke-width="2" aria-hidden="true"><path d="M45 40 105 73l61-39M45 40v75l60-42m61-39v80l-61-41m-60 42 60-42 61 41"/><rect x="23" y="20" width="44" height="39" rx="4"/><rect x="83" y="53" width="44" height="39" rx="4"/><rect x="144" y="16" width="44" height="39" rx="4"/><rect x="144" y="95" width="44" height="39" rx="4"/><rect x="23" y="96" width="44" height="39" rx="4"/></svg>
+    </div><div class="chapters"><article class="chapter active" data-chapter="0"><div class="number"><span>01 / MARKETING</span><span>SCROLL TO EXPLORE ↓</span></div><h3>MAKE IT CLEAR.</h3><p>Built a modern marketing website that helps businesses understand the voice AI product and where it could fit their operations.</p></article><article class="chapter" data-chapter="1"><div class="number"><span>02 / PRODUCT</span><span>SCROLL TO EXPLORE ↓</span></div><h3>MAKE IT USEFUL.</h3><p>Developed an interactive product frontend with responsive interfaces and integrations that bring product data into the experience.</p></article><article class="chapter" data-chapter="2"><div class="number"><span>03 / BACKEND</span><span>END OF EXPERIENCE</span></div><h3>MAKE IT WORK.</h3><p>Created RESTful APIs and connected the product to a Neon database to support its working features.</p></article></div></div>
+    <div class="stack"><b>TOOLS & TECHNOLOGIES</b><span>Next.js</span><span>React</span><span>Tailwind CSS</span><span>TanStack Query</span><span>Lucide</span><span>Neon</span></div>
+  </div></section>
+  <script>
+    const chapters=[...document.querySelectorAll('[data-chapter]')]; let active=-1; let scheduled=false;
+    function update(){scheduled=false;const focus=innerHeight*.56;let index=0,best=Infinity;chapters.forEach((chapter,i)=>{const r=chapter.getBoundingClientRect();const distance=Math.abs(r.top+r.height/2-focus);if(distance<best){best=distance;index=i;}});if(index===active)return;active=index;chapters.forEach((chapter,i)=>chapter.classList.toggle('active',i===index));document.querySelectorAll('[data-diagram]').forEach((diagram,i)=>diagram.classList.toggle('active',i===index));document.getElementById('visual-index').textContent=String(index+1).padStart(2,'0');document.getElementById('visual-count').textContent=String(index+1).padStart(2,'0')+' / 03';document.getElementById('visual-title').textContent=['MARKETING','PRODUCT','BACKEND'][index];}
+    addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update)}},{passive:true});addEventListener('resize',update);update();
+  </script>
+</body>
+</html>

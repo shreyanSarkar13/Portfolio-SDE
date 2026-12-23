@@ -16,7 +16,7 @@ const projects = [
     summary:
       "Zen Health is a longevity platform that brings lab results and biological age estimates together so people can track changes between checkups and wellness providers can plan follow-up.",
     role: "Co-built the marketing site and contributed to the product frontend.",
-    stack: "Next.js · Tailwind CSS",
+    stack: ["Next.js", "Tailwind CSS"],
     site: "https://zenhealth.io/",
     caption: "Marketing homepage",
     image: {
@@ -32,7 +32,7 @@ const projects = [
     summary:
       "RevMaxx Voice AI is a 24/7 voice receptionist for businesses that rely on phone calls. It answers incoming calls, helps callers book appointments, and makes outbound calls for reminders and follow-ups. Teams can capture inquiries that might otherwise go unanswered and spend less time on routine calls.",
     role: "Co-built the marketing website and the full product frontend, working with a teammate on each.",
-    stack: "React · Tailwind CSS",
+    stack: ["React", "Tailwind CSS"],
     site: "https://www.revmaxx.online/",
     caption: "Marketing homepage",
     image: {
@@ -131,7 +131,12 @@ export function SelectedWork() {
                 <h3 id={`${project.id}-title`}>{project.name}</h3>
                 <p className="selected-work-summary">{project.summary}</p>
                 <p className="selected-work-stack">My role: {project.role}</p>
-                <p className="selected-work-stack">{project.stack}</p>
+                <div className="selected-work-tech">
+                  <span className="selected-work-tech-label">Tech stack</span>
+                  <div className="selected-work-tech-list">
+                    {project.stack.map((tech) => <span key={tech}>{tech}</span>)}
+                  </div>
+                </div>
                 <a href={project.site} target="_blank" rel="noopener noreferrer">
                   Visit site <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
@@ -144,6 +149,7 @@ export function SelectedWork() {
                   <div className="selected-work-image">
                     <Image
                       {...project.image}
+                      alt={project.image.alt}
                       sizes="(max-width: 740px) 90vw, (max-width: 1300px) 54vw, 720px"
                     />
                   </div>

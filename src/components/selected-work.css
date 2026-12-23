@@ -99,6 +99,42 @@
   color: #413e37;
 }
 
+.selected-work-tech-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #68563b;
+  font: 10px var(--font-geist-mono), monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.selected-work-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 0;
+  color: #101010;
+  font: clamp(22px, 2.1vw, 30px)/1 var(--font-league), sans-serif;
+  text-transform: uppercase;
+}
+
+.selected-work-tech-list span + span::before {
+  content: "/";
+  display: inline-block;
+  margin: 0 0.22em;
+  color: #b16f14;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .selected-work-tech-list span {
+    transition: color 220ms ease, transform 220ms ease;
+  }
+  .selected-work-tech-list span:hover {
+    color: #ad6411;
+    transform: translateY(-2px);
+  }
+}
+
 .selected-work a {
   display: inline-flex;
   gap: 16px;

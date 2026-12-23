@@ -64,10 +64,6 @@ export function About() {
           ))}
         </div>
 
-        <div className="about-bottomline">
-          <span>Thoughtful software, practical impact.</span>
-          <span>Kolkata, West Bengal</span>
-        </div>
       </div>
     </section>
   );

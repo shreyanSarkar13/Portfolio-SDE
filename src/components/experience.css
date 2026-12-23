@@ -1,0 +1,306 @@
+.experience-section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(48px, 6vw, 88px) 5vw;
+  background: #dbe1db;
+  color: #141816;
+  scroll-margin-top: 70px;
+}
+
+.experience-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+.experience-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(30px, 6vw, 100px);
+  align-items: end;
+  margin-bottom: clamp(60px, 8vw, 115px);
+}
+
+.experience-headline {
+  margin: 0;
+  font: clamp(100px, 13.5vw, 205px)/0.82 var(--font-league), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.018em;
+}
+
+.experience-headline span {
+  display: block;
+}
+
+.experience-headline span:nth-child(2) {
+  margin-left: 14%;
+  color: #b16c18;
+}
+
+.experience-intro-copy {
+  max-width: 390px;
+  margin: 0;
+  padding-bottom: 8px;
+  font-size: clamp(17px, 1.7vw, 23px);
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+
+.experience-role {
+  border-top: 1px solid #171b1780;
+  padding: clamp(26px, 3vw, 45px) 0 clamp(70px, 8vw, 110px);
+}
+
+.experience-date {
+  font: 11px var(--font-geist-mono), monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.experience-role h3 {
+  margin: 12px 0 0;
+  font: clamp(54px, 5.5vw, 82px)/0.95 var(--font-league), sans-serif;
+  text-transform: uppercase;
+}
+
+.experience-company {
+  display: inline-block;
+  margin-left: 0.12em;
+  font-size: 0.48em;
+  white-space: nowrap;
+}
+
+.experience-story {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(35px, 7vw, 115px);
+  align-items: start;
+}
+
+.experience-visual {
+  position: sticky;
+  top: clamp(116px, 12svh, 136px);
+  min-height: 440px;
+  overflow: hidden;
+  padding: clamp(23px, 3vw, 42px);
+  background: #1a2220;
+  color: #f0efe5;
+  box-shadow: 12px 12px 0 #8e9e952c;
+}
+
+.experience-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  background: radial-gradient(circle at 20% 20%, #8fa7a0, transparent 50%);
+  pointer-events: none;
+}
+
+.experience-visual-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font: 11px var(--font-geist-mono), monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.experience-visual-copy {
+  display: flex;
+  flex-direction: column;
+  margin-top: 30px;
+  animation: experience-copy-in 400ms ease both;
+}
+
+.experience-visual-index {
+  color: #e4b766;
+  font: clamp(90px, 10vw, 150px)/0.8 var(--font-league), sans-serif;
+}
+
+.experience-visual-title {
+  width: 60%;
+  margin-top: 8px;
+  font: clamp(30px, 3.5vw, 50px)/0.92 var(--font-league), sans-serif;
+  text-transform: uppercase;
+}
+
+.experience-diagrams svg {
+  position: absolute;
+  right: 5%;
+  bottom: 8%;
+  width: 36%;
+  max-height: 38%;
+  color: #e4b766;
+  opacity: 0;
+  transform: translateY(18px) rotate(-4deg);
+  transition: opacity 450ms ease, transform 550ms ease;
+}
+
+.experience-diagrams svg.active {
+  opacity: 1;
+  transform: none;
+}
+
+.experience-diagrams svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.experience-chapters {
+  border-top: 1px solid #1b211d80;
+}
+
+.experience-chapter {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 64svh;
+  padding: clamp(35px, 5vw, 70px) 0;
+  border-bottom: 1px solid #1b211d80;
+  opacity: 0.45;
+  transition: opacity 350ms ease;
+}
+
+.experience-chapter.active {
+  opacity: 1;
+}
+
+.experience-chapter h4 {
+  margin: 0 0 22px;
+  font: clamp(65px, 7vw, 110px)/0.88 var(--font-league), sans-serif;
+  text-transform: uppercase;
+}
+
+.experience-chapter > p {
+  max-width: 590px;
+  margin: 0;
+  font-size: clamp(16px, 1.7vw, 21px);
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+
+.experience-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+  padding-top: clamp(45px, 6vw, 80px);
+}
+
+.experience-stack-label {
+  margin-right: 12px;
+  font: 11px var(--font-geist-mono), monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.experience-stack-tool {
+  font: clamp(20px, 2vw, 29px) var(--font-league), sans-serif;
+  text-transform: uppercase;
+}
+
+.experience-stack-tool:not(:last-child)::after {
+  content: " /";
+  color: #b16c18;
+}
+
+@keyframes experience-copy-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 800px) {
+  .experience-intro,
+  .experience-story {
+    grid-template-columns: 1fr;
+  }
+  .experience-intro {
+    gap: 30px;
+    margin-bottom: 70px;
+  }
+  .experience-headline {
+    font-size: clamp(92px, 20vw, 155px);
+  }
+  .experience-role {
+    padding-bottom: 65px;
+  }
+  .experience-visual {
+    top: 76px;
+    z-index: 2;
+    min-height: 230px;
+    padding: 22px;
+  }
+  .experience-visual-copy {
+    margin-top: 15px;
+  }
+  .experience-visual-index {
+    font-size: 92px;
+  }
+  .experience-visual-title {
+    font-size: 30px;
+  }
+  .experience-diagrams svg {
+    width: 30%;
+    bottom: 12%;
+  }
+  .experience-chapter {
+    min-height: 56svh;
+    padding: 25px 0 40px;
+  }
+}
+
+@media (max-width: 430px) {
+  .experience-section {
+    padding: 40px 5vw;
+  }
+  .experience-headline {
+    font-size: 22vw;
+  }
+  .experience-intro-copy {
+    font-size: 18px;
+  }
+  .experience-role h3 {
+    font-size: clamp(48px, 13vw, 64px);
+  }
+  .experience-visual {
+    min-height: 225px;
+  }
+  .experience-visual-index {
+    font-size: 72px;
+  }
+  .experience-visual-title {
+    font-size: 27px;
+  }
+  .experience-diagrams svg {
+    width: 29%;
+    bottom: 11%;
+  }
+  .experience-chapter {
+    min-height: 57svh;
+  }
+  .experience-chapter h4 {
+    font-size: 60px;
+  }
+  .experience-chapter > p {
+    font-size: clamp(16px, 4.4vw, 19px);
+  }
+  .experience-stack {
+    gap: 7px 12px;
+  }
+  .experience-stack-label {
+    width: 100%;
+    margin-bottom: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-visual-copy {
+    animation: none;
+  }
+  .experience-diagrams svg,
+  .experience-chapter {
+    transition: none;
+  }
+}

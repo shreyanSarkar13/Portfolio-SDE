@@ -4,6 +4,7 @@ import { ThemePreview } from "./theme-preview";
 import { FloatingNav } from "./floating-nav";
 import { SelectedWork } from "./selected-work";
 import { About } from "./about";
+import { Experience } from "./experience";
 import Image from "next/image";
 import "./hero.css";
 
@@ -48,8 +49,8 @@ export function Hero() {
       <div className="section-previews">
         <SelectedWork />
         <About />
+        <Experience />
         {[
-          ["experience", "Experience", "A record of roles and collaborations."],
           ["services", "Services", "Software built around real needs."],
         ].map(([id, title, description]) => (
           <section id={id} key={id} className="section-preview">
