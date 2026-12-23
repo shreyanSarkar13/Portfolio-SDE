@@ -62,13 +62,17 @@ function Diagrams({ active }: { active: number }) {
 export function Experience() {
   const reduceMotion = useReducedMotion();
   const [active, setActive] = useState(0);
+  const [mobileActive, setMobileActive] = useState(0);
   const rows = useRef<(HTMLElement | null)[]>([]);
+  const mobileSequence = useRef<HTMLDivElement>(null);
+  const mobileCopyTrack = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let frame = 0;
 
     function update() {
       frame = 0;
+      if (window.matchMedia("(max-width: 800px)").matches) return;
       const focus = window.innerHeight * 0.56;
       let closest = 0;
       let distance = Infinity;
@@ -90,6 +94,37 @@ export function Experience() {
       if (!frame) frame = requestAnimationFrame(update);
     }
 
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    let frame = 0;
+    function update() {
+      frame = 0;
+      if (!window.matchMedia("(max-width: 800px)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const sequence = mobileSequence.current;
+      const copy = mobileCopyTrack.current;
+      if (!sequence || !copy) return;
+      const rect = sequence.getBoundingClientRect();
+      const distance = Math.max(1, rect.height - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, -rect.top / distance));
+      const shift = -progress * (200 / 3);
+      copy.style.transform = `translate3d(0, ${shift}%, 0)`;
+      setMobileActive((current) => {
+        const next = Math.round(progress * (chapters.length - 1));
+        return current === next ? current : next;
+      });
+    }
+    function onScroll() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
@@ -140,6 +175,35 @@ export function Experience() {
                 <p>{chapter.description}</p>
               </article>
             ))}
+          </div>
+        </div>
+
+        <div className="experience-mobile-sequence" ref={mobileSequence}>
+          <div className="experience-mobile-stage">
+            <Mesh {...defaults} palette={palette} paused={reduceMotion !== false} />
+            <div className="experience-mobile-visual-window" aria-hidden="true">
+              <div className="experience-mobile-card">
+                <div className="experience-visual-top"><span>In practice</span><span>{String(mobileActive + 1).padStart(2, "0")} / 03</span></div>
+                <div className="experience-visual-copy" key={mobileActive}>
+                  <span className="experience-visual-index">{String(mobileActive + 1).padStart(2, "0")}</span>
+                  <span className="experience-visual-title">{chapters[mobileActive].label}</span>
+                </div>
+                <Diagrams active={mobileActive} />
+              </div>
+            </div>
+            <div className="experience-mobile-copy-window">
+              <div className="experience-mobile-copy-track" ref={mobileCopyTrack}>
+                {chapters.map((chapter) => (
+                  <article className="experience-mobile-copy" key={chapter.id} aria-labelledby={`experience-mobile-${chapter.id}`}>
+                    <h4 id={`experience-mobile-${chapter.id}`}>{chapter.title}</h4>
+                    <p>{chapter.description}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+            <div className="experience-mobile-progress" aria-hidden="true">
+              {chapters.map((chapter, index) => <span className={index <= mobileActive ? "active" : ""} key={chapter.id} />)}
+            </div>
           </div>
         </div>
 

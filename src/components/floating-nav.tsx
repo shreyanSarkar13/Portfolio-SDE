@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { defaults, warmPalette } from "@/theme";
 import { Mesh } from "./mesh";
+import { OPEN_ENQUIRY } from "./enquiry";
 import "./floating-nav.css";
 
 const sections = ["Work", "About", "Experience", "Services"];
@@ -200,6 +201,9 @@ export function FloatingNav() {
                 <ArrowUpRight aria-hidden="true" size={18} />
               </a>
             ))}
+            <button className="contact-strip-enquiry" type="button" onClick={() => { setContactOpen(false); window.dispatchEvent(new Event(OPEN_ENQUIRY)); }}>
+              Contact <ArrowUpRight aria-hidden="true" size={18} />
+            </button>
           </div>
         )}
         <button
@@ -222,6 +226,7 @@ export function FloatingNav() {
         <motion.div
           className="mobile-navigation"
           id="mobile-navigation"
+          data-lenis-prevent
           role="dialog"
           aria-label="Mobile navigation"
           aria-modal="true"
@@ -231,10 +236,13 @@ export function FloatingNav() {
           transition={{ duration: reduceMotion ? 0 : 0.38, ease: [0.22, 1, 0.36, 1] }}
         >
           <Mesh {...defaults} palette={warmPalette} paused={reduceMotion !== false} />
+          <div className="mobile-navigation-header">
+            <div className="grain" style={{ opacity: defaults.grain / 100 }} aria-hidden="true" />
+            <a className="mobile-navigation-brand" href="#home" onClick={jump} aria-label="Shreyan, back to top">
+              <Image src="/brand/logo-primary.svg" alt="Shreyan" width={190} height={51} />
+            </a>
+          </div>
           <div className="mobile-navigation-content">
-          <a className="mobile-navigation-brand" href="#home" onClick={jump} aria-label="Shreyan, back to top">
-            <Image src="/brand/logo-primary.svg" alt="Shreyan" width={190} height={51} />
-          </a>
           <nav aria-label="Mobile navigation links">
             {sections.map((label, i) => (
               <a key={label} href={`#${label.toLowerCase()}`} onClick={jump} style={{ "--item-index": i } as React.CSSProperties}>
@@ -254,6 +262,9 @@ export function FloatingNav() {
             </button>
             {contactOpen && (
               <div className="mobile-contact-strip" id="mobile-contact-strip">
+                <button className="mobile-enquiry-link" type="button" onClick={() => { setMenuOpen(false); setContactOpen(false); window.dispatchEvent(new Event(OPEN_ENQUIRY)); }}>
+                  Contact <ArrowUpRight aria-hidden="true" size={18} />
+                </button>
                 {socials.map(([label, href, icon]) => (
                   <a
                     key={label}

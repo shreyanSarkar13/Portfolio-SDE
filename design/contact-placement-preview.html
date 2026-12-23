@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect placement revision</title>
+  <style>
+    @font-face{font-family:League;src:url('../League_Gothic/static/LeagueGothic-Regular.ttf') format('truetype')}
+    *{box-sizing:border-box}body{margin:0;background:#f0ede5;color:#111;font-family:Arial,Helvetica,sans-serif}
+    .preview{width:min(1500px,100%);margin:0 auto;padding:28px clamp(14px,3vw,44px) 48px}
+    .caption{margin:0 0 15px;font:11px/1.4 monospace;letter-spacing:.07em;text-transform:uppercase;color:#5a554b}
+    .contact-section{position:relative;isolation:isolate;overflow:hidden;min-height:760px;padding:12vh 8vw;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:linear-gradient(125deg,#ff9510,#ffc433 45%,#fff558)}
+    .contact-section::before{content:"";position:absolute;z-index:-2;inset:-18%;background:radial-gradient(ellipse at 15% 75%,#ff9b13 0,transparent 43%),radial-gradient(ellipse at 75% 18%,#fff575 0,transparent 43%),radial-gradient(ellipse at 84% 72%,#ffc42b 0,transparent 44%);animation:drift 14s ease-in-out infinite alternate}
+    .contact-section::after{content:"";position:absolute;z-index:-1;inset:0;opacity:.17;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='4' intercept='-1.5'/%3E%3CfeFuncG type='linear' slope='4' intercept='-1.5'/%3E%3CfeFuncB type='linear' slope='4' intercept='-1.5'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3CfeComponentTransfer%3E%3Cfilter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+    @keyframes drift{from{transform:translate(-2%,-1%) rotate(-2deg)}to{transform:translate(2%,2%) rotate(2deg)}}
+    .kicker{margin:0;font:12px monospace;text-transform:uppercase;letter-spacing:.1em}
+    h1{margin:20px 0;font:clamp(88px,15vw,220px)/.9 League,Impact,sans-serif;text-transform:uppercase}
+    h1 span{display:block}
+    .contact-row{width:min(100%,920px);display:flex;align-items:center;justify-content:space-between;gap:28px;margin:5px 0 0}
+    .contact-row p{max-width:550px;margin:0;font-size:clamp(18px,2vw,30px);line-height:1.25;letter-spacing:-.025em}
+    .contact-button,.socials a{display:flex;align-items:center;justify-content:space-between;gap:28px;border:0;border-radius:99px;background:#101010;color:#fff;text-decoration:none;white-space:nowrap}
+    .contact-button{flex:none;min-width:190px;min-height:58px;padding:0 26px;font-size:20px;font-weight:650;cursor:pointer}
+    .socials{display:flex;flex-wrap:wrap;gap:24px;margin-top:44px}
+    .socials a{gap:18px;min-height:49px;padding:0 22px;font-size:17px;font-weight:550}
+    .contact-button:hover,.socials a:hover{background:#333}
+    @media(max-width:760px){.contact-section{min-height:700px;padding:90px 7vw}.contact-row{align-items:flex-start;flex-direction:column;gap:22px}.contact-row p{font-size:21px}.contact-button{min-height:55px}.socials{gap:10px;margin-top:30px}.socials a{min-height:44px;padding:0 16px;font-size:15px}h1{font-size:clamp(78px,18vw,140px)}}
+    @media(prefers-reduced-motion:reduce){.contact-section::before{animation:none}}
+  </style>
+</head>
+<body><main class="preview"><p class="caption">Connect / placement only · heading and social buttons retained · mockup</p>
+  <section class="contact-section" aria-label="Connect section placement mockup">
+    <p class="kicker">Connect</p>
+    <h1><span>Let’s build</span><span>something useful.</span></h1>
+    <div class="contact-row"><p>For roles, products, or a project you have in mind.</p><button class="contact-button" type="button">Contact <span aria-hidden="true">↗</span></button></div>
+    <nav class="socials" aria-label="Social links"><a href="mailto:shreyan.tti@gmail.com">Email <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/shreyan-sarkar-884373268/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/shreyanSarkar13" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </section>
+</main></body>
+</html>

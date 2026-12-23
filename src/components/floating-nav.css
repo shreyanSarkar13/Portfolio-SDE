@@ -205,6 +205,8 @@
   background: #ffffff19;
   transform: translateY(-2px);
 }
+.contact-strip-enquiry{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:13px 0 0;padding:12px 15px;border:0;border-radius:30px;background:#fff;color:#101010;text-align:left;font:600 15px Arial,sans-serif;cursor:pointer}
+.contact-strip-enquiry:hover,.contact-strip-enquiry:focus-visible{background:#e9e5da}
 @keyframes contact-strip-in {
   from {
     opacity: 0;
@@ -253,25 +255,38 @@
 .section-preview > p:last-child {
   font-size: clamp(18px, 2vw, 30px);
 }
-.contact-section {
+.section-preview.contact-section {
+  position: relative;
+  isolation: isolate;
   background: #ffc433;
   min-height: 100svh;
+  padding-block: clamp(72px, 12svh, 150px);
+  justify-content: center;
 }
+.contact-section > .mesh { z-index: -1; }
+.contact-section h2 { margin: 0 0 clamp(28px, 4svh, 46px); }
 .contact-links {
   display: flex;
   gap: 24px;
   flex-wrap: wrap;
-  margin-top: 36px;
+  margin-top: 0;
 }
-.contact-links a {
+.contact-links a,
+.contact-links button {
   display: flex;
   gap: 12px;
   align-items: center;
+  height: auto;
+  min-width: 0;
   padding: 14px 20px;
   border-radius: 40px;
   background: #101010;
   color: white;
+  font: inherit;
+  cursor: pointer;
 }
+.contact-links button:hover,
+.contact-links button:focus-visible { background: #303030; }
 .contact-links svg {
   width: 18px;
 }
@@ -348,13 +363,26 @@
     isolation: isolate;
     overscroll-behavior: contain;
   }
+  .mobile-navigation-header {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: 81px;
+    padding: 18px 5vw;
+    background: linear-gradient(110deg, #e9e5daee, #f6f4ecf2 70%);
+    backdrop-filter: blur(16px);
+  }
+  .mobile-navigation-header .grain { z-index: 0; }
+  .mobile-navigation-header .mobile-navigation-brand { position: relative; z-index: 1; }
   .mobile-navigation-content {
     position: relative;
     z-index: 1;
-    min-height: 100%;
+    min-height: calc(100svh - 81px);
     display: flex;
     flex-direction: column;
-    padding: 18px 5vw 24px;
+    padding: 0 5vw 24px;
   }
   .mobile-navigation-brand {
     display: flex;
@@ -378,7 +406,7 @@
   .mobile-navigation nav {
     display: flex;
     flex-direction: column;
-    margin-top: clamp(36px, 9svh, 84px);
+    margin-top: clamp(20px, 4svh, 42px);
     margin-bottom: auto;
   }
   .mobile-navigation nav > a,
@@ -450,6 +478,7 @@
   .mobile-contact-strip a:focus-visible {
     color: #b36500;
   }
+  .mobile-contact-strip .mobile-enquiry-link{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;margin:0 0 8px;padding:13px 16px;border:0;border-radius:30px;background:#101010;color:#fff;text-align:left;font:600 17px Arial,sans-serif;cursor:pointer}
   .mobile-contact-strip .social-icon {
     width: 22px;
     height: 22px;

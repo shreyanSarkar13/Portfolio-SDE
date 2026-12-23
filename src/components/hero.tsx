@@ -6,6 +6,7 @@ import { SelectedWork } from "./selected-work";
 import { About } from "./about";
 import { Experience } from "./experience";
 import Image from "next/image";
+import { ContactMesh, EnquiryOverlay, EnquiryTrigger } from "./enquiry";
 import "./hero.css";
 
 const contact = "mailto:shreyan.tti@gmail.com";
@@ -14,6 +15,7 @@ export function Hero() {
   return (
     <ThemePreview>
       <FloatingNav />
+      <EnquiryOverlay />
       <div className="poster role" id="home">
         <div className="hero-header-space">
           <a className="mobile-hero-brand" href="#home" aria-label="Shreyan, back to top">
@@ -33,9 +35,9 @@ export function Hero() {
                 <br />
                 Building software that earns trust.
               </p>
-              <a className="cta" href={contact}>
+              <EnquiryTrigger className="cta">
                 Let’s talk <ArrowUpRight size={20} />
-              </a>
+              </EnquiryTrigger>
             </div>
           </div>
         </section>
@@ -60,14 +62,14 @@ export function Hero() {
           </section>
         ))}
         <section id="contact" className="section-preview contact-section">
-          <p>Connect</p>
+          <ContactMesh />
           <h2>
             Let’s build
             <br />
             something useful.
           </h2>
-          <p>For roles, products, or a project you have in mind.</p>
           <div className="contact-links">
+            <EnquiryTrigger>Contact <ArrowUpRight /></EnquiryTrigger>
             <a href={contact}>
               Email <ArrowUpRight />
             </a>
