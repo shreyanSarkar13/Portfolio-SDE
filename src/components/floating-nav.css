@@ -379,11 +379,13 @@
   .mobile-navigation-content {
     position: relative;
     z-index: 1;
+    isolation: isolate;
     min-height: calc(100svh - 81px);
     display: flex;
     flex-direction: column;
     padding: 0 5vw 24px;
   }
+  .mobile-navigation-content > .mesh { z-index: -1; }
   .mobile-navigation-brand {
     display: flex;
     align-items: center;

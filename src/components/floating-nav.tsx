@@ -235,7 +235,6 @@ export function FloatingNav() {
           exit={reduceMotion ? undefined : { opacity: 0, y: -18 }}
           transition={{ duration: reduceMotion ? 0 : 0.38, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Mesh {...defaults} palette={warmPalette} paused={reduceMotion !== false} />
           <div className="mobile-navigation-header">
             <div className="grain" style={{ opacity: defaults.grain / 100 }} aria-hidden="true" />
             <a className="mobile-navigation-brand" href="#home" onClick={jump} aria-label="Shreyan, back to top">
@@ -243,6 +242,7 @@ export function FloatingNav() {
             </a>
           </div>
           <div className="mobile-navigation-content">
+          <Mesh {...defaults} palette={warmPalette} paused={reduceMotion !== false} />
           <nav aria-label="Mobile navigation links">
             {sections.map((label, i) => (
               <a key={label} href={`#${label.toLowerCase()}`} onClick={jump} style={{ "--item-index": i } as React.CSSProperties}>
