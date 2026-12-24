@@ -197,9 +197,12 @@ h1 span {
   font-size: clamp(15px, 1.35cqw, 23px);
   gap: 1.8em;
   letter-spacing: -0.01em;
-  transition: transform 0.25s;
+  transition: transform 0.25s, background-color 0.25s, color 0.25s;
 }
-.cta:hover {
+.poster .cta:hover,
+.poster .cta:focus-visible {
+  background: white;
+  color: black;
   transform: translateY(-3px);
 }
 .poster footer span {

@@ -87,16 +87,6 @@
 .floating-links a[aria-current]:after {
   transform: scaleX(1);
 }
-.floating-links a[aria-current]:before {
-  content: "";
-  position: absolute;
-  top: 17px;
-  left: -11px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #ffab21;
-}
 .floating-nav.compact {
   top: 16px;
   left: 50%;
@@ -205,7 +195,7 @@
   background: #ffffff19;
   transform: translateY(-2px);
 }
-.contact-strip-enquiry{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:13px 0 0;padding:12px 15px;border:0;border-radius:30px;background:#fff;color:#101010;text-align:left;font:600 15px Arial,sans-serif;cursor:pointer}
+.contact-strip-enquiry{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:13px 0 0;padding:12px 15px;border:0;border-radius:30px;background:#fff;color:#101010;text-align:left;font:600 15px var(--font-geist-sans),sans-serif;cursor:pointer}
 .contact-strip-enquiry:hover,.contact-strip-enquiry:focus-visible{background:#e9e5da}
 @keyframes contact-strip-in {
   from {
@@ -270,6 +260,7 @@
   gap: 24px;
   flex-wrap: wrap;
   margin-top: 0;
+  transform: translateY(32px);
 }
 .contact-links a,
 .contact-links button {
@@ -284,11 +275,28 @@
   color: white;
   font: inherit;
   cursor: pointer;
+  transition: background .2s, color .2s;
 }
+.contact-links a:hover,
+.contact-links a:focus-visible,
 .contact-links button:hover,
-.contact-links button:focus-visible { background: #303030; }
+.contact-links button:focus-visible { background: #fff; color: #101010; }
 .contact-links svg {
   width: 18px;
+}
+.contact-social-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex: none;
+}
+.contact-links > a .contact-social-icon.github {
+  filter: brightness(0) invert(1);
+}
+.contact-links > a:hover .contact-social-icon.github,
+.contact-links > a:focus-visible .contact-social-icon.github {
+  filter: none;
 }
 @media (max-width: 760px) {
   .floating-nav,
@@ -480,7 +488,7 @@
   .mobile-contact-strip a:focus-visible {
     color: #b36500;
   }
-  .mobile-contact-strip .mobile-enquiry-link{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;margin:0 0 8px;padding:13px 16px;border:0;border-radius:30px;background:#101010;color:#fff;text-align:left;font:600 17px Arial,sans-serif;cursor:pointer}
+  .mobile-contact-strip .mobile-enquiry-link{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;margin:0 0 8px;padding:13px 16px;border:0;border-radius:30px;background:#101010;color:#fff;text-align:left;font:600 17px var(--font-geist-sans),sans-serif;cursor:pointer}
   .mobile-contact-strip .social-icon {
     width: 22px;
     height: 22px;
@@ -505,6 +513,40 @@
   }
   .section-preview h2 {
     font-size: 22vw;
+  }
+  .contact-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 8px;
+    width: 100%;
+  }
+  .contact-links > button {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    min-height: 56px;
+    padding-inline: 22px;
+    font-weight: 600;
+  }
+  .contact-links > a {
+    justify-content: center;
+    gap: 4px;
+    min-height: 48px;
+    padding: 10px 2px;
+    border-top: 1px solid #10101080;
+    border-radius: 0;
+    background: transparent;
+    color: #101010;
+    font-size: clamp(12px, 3.4vw, 16px);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .contact-links > a .contact-social-icon.github {
+    filter: none;
+  }
+  .contact-links > a svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
   }
 }
 @media (max-width: 615px) {

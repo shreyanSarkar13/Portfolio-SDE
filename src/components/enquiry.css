@@ -1,10 +1,11 @@
 .enquiry-screen{position:fixed;z-index:100;inset:0;height:100dvh;overflow-y:auto;overscroll-behavior:contain;background:#f6f4ec;color:#101010;isolation:isolate}
-.enquiry-inner{position:relative;z-index:1;min-height:100svh;width:min(100%,1600px);margin:auto;padding:clamp(20px,3.5vw,50px) 5vw 42px;display:flex;flex-direction:column}
-.enquiry-header{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.enquiry-inner{position:relative;z-index:1;isolation:isolate;min-height:100svh;width:100%;margin:auto;padding:clamp(20px,3.5vw,50px) 5vw 42px;display:flex;flex-direction:column}
+.enquiry-inner>.mesh{z-index:-1}
+.enquiry-header{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;max-width:1410px;margin-inline:auto}
 .enquiry-header img{display:block;width:clamp(135px,15vw,190px);height:auto}
-.enquiry-close{display:inline-flex;align-items:center;gap:16px;background:#101010;color:#fff;border:0;border-radius:99px;padding:12px 17px;font:600 14px Arial,sans-serif;cursor:pointer}
-.enquiry-close:hover,.enquiry-close:focus-visible{background:#353535}
-.enquiry-grid{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(350px,.78fr);gap:clamp(36px,7vw,130px);align-items:start;padding:clamp(36px,6vh,70px) 0 18px}
+.enquiry-close{display:inline-flex;align-items:center;gap:16px;background:#101010;color:#fff;border:0;border-radius:99px;padding:12px 17px;font:600 14px var(--font-geist-sans),sans-serif;cursor:pointer;transition:transform .25s,background-color .25s,color .25s}
+.enquiry-close:hover,.enquiry-close:focus-visible{background:#fff;color:#101010;transform:translateY(-3px)}
+.enquiry-grid{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(350px,.78fr);gap:clamp(36px,7vw,130px);align-items:start;width:100%;max-width:1410px;margin-inline:auto;padding:clamp(36px,6vh,70px) 0 18px}
 .enquiry-eyebrow,.enquiry-aside{font:11px var(--font-geist-mono),monospace;letter-spacing:.08em}
 .enquiry-intro h2{font:clamp(76px,min(8vw,17svh),150px)/.83 var(--font-league),sans-serif;margin:20px 0 28px;letter-spacing:-.015em}
 .enquiry-intro h2 em{font-style:normal;color:#a65b00}
@@ -13,14 +14,15 @@
 .enquiry-form-wrap{border-top:1px solid #101010;padding-top:22px}
 .enquiry-form-wrap form{display:flex;flex-direction:column;gap:15px}
 .enquiry-form-wrap label{display:flex;flex-direction:column;gap:8px;min-width:0;margin:0;font:10px var(--font-geist-mono),monospace;letter-spacing:.06em}
-.enquiry-form-wrap label span{color:#6a675f}
+.enquiry-form-wrap .enquiry-label-line{display:flex;flex-wrap:wrap;gap:6px;color:inherit}
+.enquiry-form-wrap .enquiry-label-line small{color:#6a675f;font:inherit}
 .enquiry-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .enquiry-form-wrap input,.enquiry-form-wrap select,.enquiry-form-wrap textarea{width:100%;min-height:48px;border:1px solid #10101069;border-radius:0;background:#faf9f3c9;color:#101010;padding:12px 13px;font:16px Arial,sans-serif;letter-spacing:normal;outline:none}
 .enquiry-form-wrap textarea{min-height:100px;margin:0;resize:vertical}
 .enquiry-form-wrap input:focus,.enquiry-form-wrap select:focus,.enquiry-form-wrap textarea:focus{border-color:#101010;box-shadow:0 0 0 2px #10101022}
 .enquiry-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px}
-.enquiry-submit,.enquiry-success button{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;border:0;border-radius:99px;background:#101010;color:#fff;padding:15px 20px;font:600 15px Arial,sans-serif;cursor:pointer;white-space:nowrap}
-.enquiry-submit:hover,.enquiry-submit:focus-visible,.enquiry-success button:hover,.enquiry-success button:focus-visible{background:#353535}
+.enquiry-submit,.enquiry-success button{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;border:0;border-radius:99px;background:#101010;color:#fff;padding:15px 20px;font:600 15px var(--font-geist-sans),sans-serif;cursor:pointer;white-space:nowrap;transition:transform .25s,background-color .25s,color .25s}
+.enquiry-submit:not(:disabled):hover,.enquiry-submit:focus-visible,.enquiry-success button:hover,.enquiry-success button:focus-visible{background:#fff;color:#101010;transform:translateY(-3px)}
 .enquiry-submit:disabled{cursor:wait;opacity:.65}
 .enquiry-error{margin:0;color:#8f2916;font-size:13px;line-height:1.4}
 .enquiry-success{min-height:360px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:25px}

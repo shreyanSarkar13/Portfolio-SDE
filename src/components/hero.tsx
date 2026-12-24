@@ -5,6 +5,7 @@ import { FloatingNav } from "./floating-nav";
 import { SelectedWork } from "./selected-work";
 import { About } from "./about";
 import { Experience } from "./experience";
+import { Services } from "./services";
 import Image from "next/image";
 import { ContactMesh, EnquiryOverlay, EnquiryTrigger } from "./enquiry";
 import "./hero.css";
@@ -52,15 +53,7 @@ export function Hero() {
         <SelectedWork />
         <About />
         <Experience />
-        {[
-          ["services", "Services", "Software built around real needs."],
-        ].map(([id, title, description]) => (
-          <section id={id} key={id} className="section-preview">
-            <p>Navigation preview</p>
-            <h2>{title}</h2>
-            <p>{description}</p>
-          </section>
-        ))}
+        <Services />
         <section id="contact" className="section-preview contact-section">
           <ContactMesh />
           <h2>
@@ -71,21 +64,21 @@ export function Hero() {
           <div className="contact-links">
             <EnquiryTrigger>Contact <ArrowUpRight /></EnquiryTrigger>
             <a href={contact}>
-              Email <ArrowUpRight />
+              <Image className="contact-social-icon" src="/icons/connect/gmail_icon.svg" alt="" width={20} height={20} /> Email
             </a>
             <a
               href="https://www.linkedin.com/in/shreyan-sarkar-884373268/"
               target="_blank"
               rel="noreferrer"
             >
-              LinkedIn <ArrowUpRight />
+              <Image className="contact-social-icon" src="/icons/connect/linkedin_icon.svg" alt="" width={20} height={20} /> LinkedIn
             </a>
             <a
               href="https://github.com/shreyanSarkar13"
               target="_blank"
               rel="noreferrer"
             >
-              GitHub <ArrowUpRight />
+              <Image className="contact-social-icon github" src="/icons/connect/github_icon.svg" alt="" width={20} height={20} /> GitHub
             </a>
           </div>
         </section>

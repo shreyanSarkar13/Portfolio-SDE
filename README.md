@@ -2,7 +2,7 @@
 
 Run `pnpm dev` in `D:\Portfolio`, then open http://localhost:3000.
 
-The B/ROLE hero is the homepage. The floating navigation links reach temporary section previews for Work, About, Experience and Services. The Contact section contains the working Email, LinkedIn and GitHub links. Replace the preview sections as each part of the portfolio is designed.
+The B/ROLE hero is the homepage. The floating navigation links reach the Selected Work, About, Experience, Services, and Contact sections. Services presents websites and web applications in the approved mineral charcoal mesh. Contact contains the enquiry form entry point and the Email, LinkedIn, and GitHub links.
 
 Connect toggles a compact contact box beneath the nav item with Email, LinkedIn and GitHub. The desktop navigation shows an arrow beside each label on hover or keyboard focus. On narrow screens, Connect expands a stacked list inside the menu. The gradient controls remain available with Shift+G.
 

@@ -100,8 +100,8 @@ export function EnquiryOverlay() {
           exit={reduceMotion ? undefined : { opacity: 0, y: 20 }}
           transition={{ duration: reduceMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Mesh {...defaults} palette={warmPalette} paused={reduceMotion !== false} />
           <div className="enquiry-inner">
+            <Mesh {...defaults} palette={warmPalette} paused={reduceMotion !== false} />
             <header className="enquiry-header">
               <Image src="/brand/logo-primary.svg" alt="Shreyan" width={190} height={51} />
               <button ref={closeButton} className="enquiry-close" type="button" onClick={() => setOpen(false)} aria-label="Close enquiry form"><span>Close</span><X size={19} /></button>
@@ -121,7 +121,7 @@ export function EnquiryOverlay() {
                   <form onSubmit={submit}>
                     <div className="enquiry-row"><label>YOUR NAME <input name="name" autoComplete="name" placeholder="Your name" required maxLength={100} /></label><label>EMAIL ADDRESS <input name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength={254} /></label></div>
                     <label>I’M REACHING OUT ABOUT <select name="enquiry_type" required defaultValue=""><option value="" disabled>Select an option</option><option>Job opportunity</option><option>Software project</option><option>Collaboration</option></select></label>
-                    <label>COMPANY OR ORGANISATION <span>(OPTIONAL)</span><input name="company" autoComplete="organization" placeholder="Where you work" maxLength={120} /></label>
+                    <label><span className="enquiry-label-line">COMPANY OR ORGANISATION <small>(OPTIONAL)</small></span><input name="company" autoComplete="organization" placeholder="Where you work" maxLength={120} /></label>
                     <label>YOUR MESSAGE <textarea name="message" placeholder="Tell me about the opportunity or what you have in mind…" required minLength={10} maxLength={3000} rows={4} /></label>
                     <div className="enquiry-actions"><button className="enquiry-submit" disabled={status === "sending"} type="submit">{status === "sending" ? "Sending…" : "Send enquiry"}<ArrowUpRight size={19} /></button></div>
                     {status === "error" && <p className="enquiry-error" role="alert">{message}</p>}

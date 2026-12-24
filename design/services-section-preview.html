@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Services section — mineral charcoal concept</title>
+  <style>
+    @font-face{font-family:League;src:url('../League_Gothic/static/LeagueGothic-Regular.ttf') format('truetype')}
+    *{box-sizing:border-box}html{background:#e9e7e0}body{margin:0;color:#f5f1e7;font-family:Arial,Helvetica,sans-serif}
+    .preview{width:min(1500px,100%);margin:auto;padding:25px clamp(12px,3vw,42px) 45px}
+    .note{margin:0 0 16px;color:#4c5455;font:11px/1.4 monospace;letter-spacing:.08em;text-transform:uppercase}
+    .neighbor{height:70px;display:flex;align-items:center;padding:0 5vw;font:11px monospace;letter-spacing:.08em;text-transform:uppercase;color:#252d2d;background:#dbe1db}
+    .neighbor.bottom{background:linear-gradient(100deg,#ffab21,#ffdd46,#fff558);height:85px}
+    .service{position:relative;isolation:isolate;overflow:hidden;min-height:780px;padding:clamp(60px,7vw,110px) 5vw;background:#1a2220}
+    .service::before{content:"";position:absolute;z-index:-2;inset:-20%;background:radial-gradient(ellipse at 12% 18%,#242b2a 0,transparent 40%),radial-gradient(ellipse at 83% 68%,#363832 0,transparent 43%),linear-gradient(120deg,#1a2220,#272a27 50%,#191a19);animation:drift 14s ease-in-out infinite alternate}
+    .service::after{content:"";position:absolute;z-index:-1;inset:0;opacity:.17;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='4' intercept='-1.5'/%3E%3CfeFuncG type='linear' slope='4' intercept='-1.5'/%3E%3CfeFuncB type='linear' slope='4' intercept='-1.5'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+    @keyframes drift{from{transform:translate(-2%,-1%) rotate(-2deg)}to{transform:translate(2%,2%) rotate(2deg)}}
+    .top{display:grid;grid-template-columns:1fr .72fr;gap:8vw;align-items:end;padding-bottom:clamp(65px,9vw,135px)}
+    h1{font:clamp(100px,13.5vw,200px)/.83 League,Impact,sans-serif;text-transform:uppercase;margin:0;letter-spacing:-.015em}
+    h1 span{display:block}h1 span:last-child{margin-left:12%}
+    .intro{max-width:500px;padding-bottom:10px}
+    .intro p{font-size:clamp(21px,2vw,30px);line-height:1.25;letter-spacing:-.025em;margin:0 0 31px}
+    .contact{display:inline-flex;align-items:center;justify-content:space-between;gap:48px;padding:14px 21px;min-width:185px;border-radius:50px;background:#f6f4ec;color:#141816;text-decoration:none;font-size:17px;font-weight:650}
+    .contact:hover{transform:translateY(-3px);background:#e4b766}
+    .offerings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw;border-top:1px solid #ffffff70}
+    .offering{padding:34px 0 0;min-height:235px;border-bottom:1px solid #ffffff70}.offering:nth-child(2){margin-top:76px}
+    .offering h2{font:clamp(62px,7vw,105px)/.88 League,Impact,sans-serif;text-transform:uppercase;margin:0 0 17px}
+    .offering p{max-width:520px;color:#f0efe5;font-size:clamp(16px,1.4vw,21px);line-height:1.45;margin:0 0 28px}
+    @media(max-width:760px){.neighbor{height:48px}.neighbor.bottom{height:58px}.service{min-height:0;padding:55px 6vw}.top{grid-template-columns:1fr;gap:34px;padding-bottom:75px}h1{font-size:clamp(92px,23vw,145px)}.intro p{font-size:21px}.offerings{grid-template-columns:1fr;gap:0}.offering,.offering:nth-child(2){margin:0;min-height:0;padding:24px 0 27px}.offering h2{font-size:clamp(65px,18vw,90px)}.offering p{font-size:17px;margin-bottom:0}}
+    @media(prefers-reduced-motion:reduce){.service::before{animation:none}.contact{transition:none}}
+  </style>
+</head>
+<body><main class="preview">
+  <p class="note">Services concept · mineral charcoal mesh with the same 17% grain · live site unchanged</p>
+  <div class="neighbor">Experience / pale sage</div>
+  <section class="service" aria-labelledby="services-title">
+    <div class="top">
+      <div><h1 id="services-title"><span>What I</span><span>build.</span></h1></div>
+      <div class="intro"><p>I work with people and teams to turn requirements into clear, dependable software.</p><a class="contact" href="mailto:shreyan.tti@gmail.com">Contact <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="offerings">
+      <article class="offering"><h2>Websites</h2><p>Clear, professional websites that help people understand what you do and take the next step.</p></article>
+      <article class="offering"><h2>Web applications</h2><p>Software built around real workflows, making complex or repetitive work easier to manage.</p></article>
+    </div>
+  </section>
+  <div class="neighbor bottom">Contact / warm yellow</div>
+</main></body>
+</html>
